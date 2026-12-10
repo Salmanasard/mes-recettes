@@ -1265,3 +1265,26 @@ const button=document.createElement('button');button.type='button';button.textCo
 const dialog=document.createElement('dialog');dialog.className='share-dialog';dialog.innerHTML='<h2>Partager cette page</h2><canvas aria-label="QR code de la page"></canvas><input readonly aria-label="Lien de partage"><p role="status"></p><button type="button" class="copy">Copier le lien</button> <button type="button" class="close">Fermer</button>';document.body.append(dialog);
 const input=dialog.querySelector('input'),status=dialog.querySelector('p');button.onclick=()=>{const url=new URL(location.href);url.hash='';url.search='';input.value=url.href;status.textContent='';const canvas=dialog.querySelector('canvas');try{const qr=new QR(-1,1);qr.addData(url.href);qr.make();const n=qr.getModuleCount(),s=8;canvas.width=canvas.height=(n+8)*s;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*s,(y+4)*s,s,s);canvas.hidden=false}catch(e){canvas.hidden=true;status.textContent='QR code indisponible.'}dialog.showModal()};dialog.querySelector('.close').onclick=()=>dialog.close();dialog.querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);dialog.close()}catch{input.select();status.textContent='Copiez le lien sélectionné.'}};
 })();
+
+// Maintenir l’écran allumé tant que la page est visible.
+;(()=>{
+  if (!('wakeLock' in navigator)) return;
+  let lock=null, pending=false, active=true;
+  async function keepAwake(){
+    if (!active || document.visibilityState!=='visible' || pending || (lock && !lock.released)) return;
+    pending=true;
+    try {
+      const next=await navigator.wakeLock.request('screen');
+      if (!active || document.visibilityState!=='visible') { await next.release(); return; }
+      lock=next;
+      next.addEventListener('release',()=>{if(lock===next) lock=null;});
+    } catch(e) { /* Batterie faible, permission ou navigateur : fonctionnement normal. */ }
+    finally { pending=false; }
+  }
+  function release(){if(lock){const old=lock;lock=null;old.release().catch(()=>{});}}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();else release();});
+  window.addEventListener('pagehide',()=>{active=false;release();});
+  window.addEventListener('pageshow',()=>{active=true;keepAwake();});
+  document.addEventListener('pointerdown',keepAwake,{passive:true});
+  keepAwake();
+})();
