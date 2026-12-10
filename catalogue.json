@@ -136,5 +136,30 @@
       "peperoncini"
     ],
     "image": "images/paninis-au-poulet.webp"
+  },
+  {
+    "title": "Paella espagnole mixte",
+    "category": "Plats",
+    "url": "recettes/paella-espagnole.html",
+    "ingredients": [
+      "g de riz bomba",
+      "g de poulet en morceaux",
+      "gambas crues",
+      "g de moules fraîches",
+      "g de calamars nettoyés",
+      "g de petits pois",
+      "g de pois chiches cuits et égouttés",
+      "poivron rouge",
+      "tomates mûres",
+      "gousses d’ail",
+      "ml de bouillon chaud de volaille ou de poisson (environ)",
+      "c. à soupe d’huile d’olive",
+      "g de safran",
+      "c. à café de paprika fumé",
+      "citron",
+      "c. à soupe de persil haché",
+      "Sel et poivre"
+    ],
+    "image": "images/paella-espagnole.webp"
   }
 ]
