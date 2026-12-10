@@ -219,5 +219,19 @@
       "g de sucre"
     ],
     "image": "images/tognes-a-mame.webp"
+  },
+  {
+    "title": "Pommes empoisonnées",
+    "category": "Desserts",
+    "url": "recettes/pommes-empoisonnees.html",
+    "ingredients": [
+      "pommes Granny Smith",
+      "citron",
+      "g de fructose",
+      "gouttes de colorant alimentaire liquide bleu",
+      "goutte de colorant alimentaire liquide noir",
+      "bâtonnets en bois alimentaire"
+    ],
+    "image": "images/pommes-empoisonnees.webp"
   }
 ]
