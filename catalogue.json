@@ -472,5 +472,24 @@
       "amandes"
     ],
     "image": "images/pop-corn-a-mame.webp"
+  },
+  {
+    "title": "TOTho-ïonade",
+    "category": "Apéritifs",
+    "url": "recettes/totho-ionade.html",
+    "ingredients": [
+      "St Môret",
+      "fromage frais",
+      "thon",
+      "citron vert",
+      "piment",
+      "anis vert",
+      "gingembre",
+      "ciboulette",
+      "persil",
+      "estragon",
+      "basilic"
+    ],
+    "image": "images/totho-ionade.webp"
   }
 ]
