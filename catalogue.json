@@ -233,5 +233,29 @@
       "bâtonnets en bois alimentaire"
     ],
     "image": "images/pommes-empoisonnees.webp"
+  },
+  {
+    "title": "Salade d’œufs de dragon",
+    "category": "Halloween",
+    "url": "recettes/salade-oeufs-de-dragon.html",
+    "ingredients": [
+      "œufs",
+      "Quelques gouttes de colorant alimentaire turquoise ou vert",
+      "Sel",
+      "Vinaigre d’alcool",
+      "salade trévise ou chêne rouge",
+      "Quelques poignées de jeunes pousses d’épinards ou autres jeunes pousses",
+      "oignon rouge",
+      "petite betterave crue",
+      "Quelques brins de cerfeuil ou de persil frais",
+      "Jus de betterave pour accompagner",
+      "c. à soupe de vinaigre de cidre",
+      "c. à soupe d’huile d’olive extra-vierge ou de noix",
+      "c. à café de miel",
+      "pincée de cumin",
+      "c. à café de moutarde",
+      "Sel et poivre"
+    ],
+    "image": "images/salade-oeufs-de-dragon.webp"
   }
 ]
