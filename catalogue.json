@@ -179,5 +179,28 @@
       "Sirop d’érable et fruits rouges"
     ],
     "image": "images/pancakes-ricotta.webp"
+  },
+  {
+    "title": "Gâteau à la carotte et aux noisettes",
+    "category": "Desserts",
+    "url": "recettes/gateau-a-la-carotte.html",
+    "ingredients": [
+      "œufs",
+      "g de carottes",
+      "g de farine",
+      "g de sucre semoule",
+      "g de noisettes mondées",
+      "g d’huile (colza conseillé)",
+      "sachet de levure chimique",
+      "c. à café de cannelle en poudre",
+      "c. à café de gingembre ou de cardamome en poudre",
+      "pincée de sel",
+      "g de fromage frais type Philadelphia",
+      "g de sucre glace",
+      "g de beurre doux ramolli",
+      "c. à café de jus de citron",
+      "g de pistaches non salées"
+    ],
+    "image": "images/gateau-a-la-carotte.webp"
   }
 ]
