@@ -569,5 +569,26 @@
       "lait de coco"
     ],
     "image": "images/carottes-vichy.webp"
+  },
+  {
+    "title": "Lasagnes de maquereaux",
+    "category": "Plats",
+    "url": "recettes/lasagnes-de-maquereaux.html",
+    "ingredients": [
+      "maquereaux",
+      "tomates",
+      "carottes",
+      "beurre",
+      "huile",
+      "lasagnes",
+      "farine",
+      "lait",
+      "muscade",
+      "sel",
+      "poivre",
+      "fromage râpé",
+      "parmesan"
+    ],
+    "image": "images/lasagnes-de-maquereaux.webp"
   }
 ]
