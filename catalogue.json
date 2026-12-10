@@ -202,5 +202,22 @@
       "g de pistaches non salées"
     ],
     "image": "images/gateau-a-la-carotte.webp"
+  },
+  {
+    "title": "Tognes à Mamé",
+    "category": "Desserts",
+    "url": "recettes/tognes-a-mame.html",
+    "ingredients": [
+      "g de levure boulangère fraîche",
+      "verres d’eau tiède",
+      "g de farine",
+      "cl d’huile",
+      "zeste de citron pour l’huile",
+      "œufs",
+      "citron râpé (zeste)",
+      "g de farine",
+      "g de sucre"
+    ],
+    "image": "images/tognes-a-mame.webp"
   }
 ]
