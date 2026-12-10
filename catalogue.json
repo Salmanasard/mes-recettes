@@ -417,5 +417,22 @@
       "riz jasmin ou basmati"
     ],
     "image": "images/curry-de-poulet-au-lait-de-coco.webp"
+  },
+  {
+    "title": "Tarte aux poireaux de Milie",
+    "category": "Plats",
+    "url": "recettes/tarte-aux-poireaux-de-milie.html",
+    "ingredients": [
+      "pâte feuilletée ou brisée",
+      "poireau",
+      "chèvre",
+      "allumettes ou lardons",
+      "œufs",
+      "crème fraîche",
+      "noix de muscade",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/tarte-aux-poireaux-de-milie.webp"
   }
 ]
