@@ -3,3 +3,5 @@
 header{flex-wrap:wrap}.share-dialog{background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:12px;width:min(92vw,420px);text-align:center}.share-dialog::backdrop{background:#0008}.share-dialog canvas{display:block;width:min(100%,300px);height:auto;margin:1rem auto;image-rendering:pixelated}.share-dialog canvas[hidden]{display:none}.share-dialog input{width:100%}@media print{.share-dialog{display:none}}
 
 .recipe-photo{display:block;width:100%;max-width:600px;height:auto;margin:1rem auto;border-radius:12px}.preparation-step{margin:.75rem 0}
+
+#category{display:flex;flex-wrap:wrap;gap:.5rem}#category button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:bold}#catalogue{display:block}#catalogue>section{margin:1.25rem 0}.category-heading{margin:0 0 .65rem;color:var(--accent);border-bottom:1px solid var(--border)}.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.recipe h3{margin:.5rem 0 0;font-size:1.05rem}
