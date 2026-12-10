@@ -395,5 +395,27 @@
       "glaçons"
     ],
     "image": "images/potion-de-sorciere.webp"
+  },
+  {
+    "title": "Curry de poulet au lait de coco",
+    "category": "Plats",
+    "url": "recettes/curry-de-poulet-au-lait-de-coco.html",
+    "ingredients": [
+      "blancs de poulet",
+      "oignon",
+      "ail",
+      "gingembre frais",
+      "huile de tournesol ou de coco",
+      "pâte de curry rouge ou jaune",
+      "lait de coco",
+      "sauce nuoc-mâm ou soja",
+      "sucre de canne ou cassonade",
+      "citron vert ou jaune",
+      "coriandre",
+      "sel",
+      "poivre",
+      "riz jasmin ou basmati"
+    ],
+    "image": "images/curry-de-poulet-au-lait-de-coco.webp"
   }
 ]
