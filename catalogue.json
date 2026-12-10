@@ -533,5 +533,20 @@
       "riz"
     ],
     "image": "images/rougail-saucisse-celeri.webp"
+  },
+  {
+    "title": "Sauce à la moutarde",
+    "category": "Sauces",
+    "url": "recettes/sauce-moutarde.html",
+    "ingredients": [
+      "bouillon de légumes",
+      "crème liquide",
+      "moutarde à l’ancienne",
+      "Maïzena",
+      "citron",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/sauce-moutarde.webp"
   }
 ]
