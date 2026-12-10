@@ -434,5 +434,30 @@
       "poivre"
     ],
     "image": "images/tarte-aux-poireaux-de-milie.webp"
+  },
+  {
+    "title": "Paella à Mamé",
+    "category": "Plats",
+    "url": "recettes/paella-a-mame.html",
+    "ingredients": [
+      "huile d’olive",
+      "poulet",
+      "pilons",
+      "oignon",
+      "ail",
+      "poivron rouge",
+      "poivron vert",
+      "tomates",
+      "riz de Camargue",
+      "safran",
+      "citron",
+      "sel",
+      "poivre",
+      "gambas",
+      "moules",
+      "pois chiches",
+      "petits pois"
+    ],
+    "image": "images/paella-a-mame.webp"
   }
 ]
