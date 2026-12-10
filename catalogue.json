@@ -161,5 +161,23 @@
       "Sel et poivre"
     ],
     "image": "images/paella-espagnole.webp"
+  },
+  {
+    "title": "Pancakes moelleux à la ricotta",
+    "category": "Desserts",
+    "url": "recettes/pancakes-ricotta.html",
+    "ingredients": [
+      "g de ricotta",
+      "g de farine",
+      "œufs",
+      "ml de lait",
+      "g de sucre",
+      "g de levure chimique",
+      "pincée de sel",
+      "c. à café d’extrait de vanille",
+      "g de beurre",
+      "Sirop d’érable et fruits rouges"
+    ],
+    "image": "images/pancakes-ricotta.webp"
   }
 ]
