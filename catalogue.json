@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "title": "Poulet rôti au four, ail et herbes de Provence",
+    "category": "Plats",
+    "url": "recettes/poulet-au-four.html",
+    "ingredients": [
+      "poulet entier (environ 1,5 kg)",
+      "g de pommes de terre",
+      "oignons",
+      "gousses d’ail",
+      "g de beurre",
+      "c. à soupe d’huile d’olive",
+      "c. à café d’herbes de Provence",
+      "c. à café de paprika",
+      "branches de thym",
+      "citron",
+      "ml de bouillon",
+      "g de châtaignes cuites et pelées (facultatif)"
+    ]
+  }
+]
