@@ -16,6 +16,25 @@
       "citron",
       "ml de bouillon",
       "g de châtaignes cuites et pelées (facultatif)"
-    ]
+    ],
+    "image": "images/poulet-au-four.webp"
+  },
+  {
+    "title": "Soupe de poireaux",
+    "category": "Soupes et veloutés",
+    "url": "recettes/soupe-de-poireaux.html",
+    "ingredients": [
+      "gros poireaux",
+      "g de pommes de terre",
+      "oignon",
+      "g de beurre",
+      "L de bouillon",
+      "cl de crème",
+      "gousse d’ail",
+      "pincée de muscade",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/soupe-de-poireaux.webp"
   }
 ]
