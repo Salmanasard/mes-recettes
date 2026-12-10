@@ -113,5 +113,28 @@
       "Citron vert et sauce chien pour servir"
     ],
     "image": "images/acras-de-morue.webp"
+  },
+  {
+    "title": "Paninis au poulet",
+    "category": "Plats",
+    "url": "recettes/paninis-au-poulet.html",
+    "ingredients": [
+      "pains à panini",
+      "g de poitrine de poulet",
+      "tomates",
+      "g d’olives noires",
+      "g de mozzarella di bufala",
+      "g de parmesan",
+      "feuilles de basilic",
+      "c. à soupe d’huile d’olive",
+      "gousses d’ail",
+      "branche de thym",
+      "feuille de laurier",
+      "citron (zeste)",
+      "Sel et poivre",
+      "courgettes",
+      "peperoncini"
+    ],
+    "image": "images/paninis-au-poulet.webp"
   }
 ]
