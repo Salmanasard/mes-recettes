@@ -1288,3 +1288,17 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
   document.addEventListener('pointerdown',keepAwake,{passive:true});
   keepAwake();
 })();
+
+// Quitter la saisie et afficher les résultats avec Entrée.
+;(()=>{
+  const search=document.querySelector('#search');
+  if(!search)return;
+  search.setAttribute('enterkeyhint','search');
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Enter' && !e.isComposing){
+      e.preventDefault();
+      search.blur();
+      document.querySelector('#catalogue')?.scrollIntoView({block:'start'});
+    }
+  });
+})();
