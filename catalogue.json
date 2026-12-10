@@ -515,5 +515,23 @@
       "thon"
     ],
     "image": "images/gougeres.webp"
+  },
+  {
+    "title": "Rougail saucisse au céleri",
+    "category": "Plats",
+    "url": "recettes/rougail-saucisse-celeri.html",
+    "ingredients": [
+      "céleri",
+      "tomates",
+      "saucisse de Toulouse",
+      "oignon",
+      "ail",
+      "piment",
+      "sel",
+      "poivre",
+      "huile d’olive",
+      "riz"
+    ],
+    "image": "images/rougail-saucisse-celeri.webp"
   }
 ]
