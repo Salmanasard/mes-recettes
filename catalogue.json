@@ -91,5 +91,27 @@
       "bière (facultatif)"
     ],
     "image": "images/pate-a-crepes.webp"
+  },
+  {
+    "title": "Acras de morue antillais",
+    "category": "Apéritifs",
+    "url": "recettes/acras-de-morue.html",
+    "ingredients": [
+      "g de morue salée",
+      "g de farine",
+      "œuf",
+      "ml d’eau",
+      "c. à café de levure chimique",
+      "oignon",
+      "gousses d’ail",
+      "cives",
+      "c. à soupe de persil haché",
+      "branche de thym",
+      "Piment antillais et poivre, selon le goût",
+      "Sel si nécessaire",
+      "Huile de friture",
+      "Citron vert et sauce chien pour servir"
+    ],
+    "image": "images/acras-de-morue.webp"
   }
 ]
