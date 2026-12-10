@@ -36,5 +36,24 @@
       "poivre"
     ],
     "image": "images/soupe-de-poireaux.webp"
+  },
+  {
+    "title": "Velouté de potimarron au lait de coco",
+    "category": "Soupes et veloutés",
+    "url": "recettes/veloute-potimarron-coco.html",
+    "ingredients": [
+      "g de potimarron (poids net)",
+      "oignon",
+      "gousse d’ail",
+      "c. à soupe d’huile d’olive",
+      "ml de bouillon de légumes",
+      "ml de lait de coco",
+      "g de graines de courge",
+      "ml de crème liquide",
+      "pincée de muscade",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/veloute-potimarron-coco.webp"
   }
 ]
