@@ -55,5 +55,25 @@
       "poivre"
     ],
     "image": "images/veloute-potimarron-coco.webp"
+  },
+  {
+    "title": "Velouté de potiron aux châtaignes",
+    "category": "Soupes et veloutés",
+    "url": "recettes/veloute-potiron-chataignes.html",
+    "ingredients": [
+      "g de potiron (poids net)",
+      "g de châtaignes cuites et pelées",
+      "oignon",
+      "gousse d’ail",
+      "g de beurre",
+      "ml de bouillon de légumes",
+      "ml de crème liquide",
+      "g de graines de courge",
+      "c. à soupe de ciboulette ciselée",
+      "pincée de muscade",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/veloute-potiron-chataignes.webp"
   }
 ]
