@@ -75,5 +75,21 @@
       "poivre"
     ],
     "image": "images/veloute-potiron-chataignes.webp"
+  },
+  {
+    "title": "Pâte à crêpes bretonnes",
+    "category": "Desserts",
+    "url": "recettes/pate-a-crepes.html",
+    "ingredients": [
+      "farine de froment T55",
+      "sucre",
+      "sel",
+      "œufs",
+      "lait",
+      "vanille (facultatif)",
+      "beurre fondu (facultatif)",
+      "bière (facultatif)"
+    ],
+    "image": "images/pate-a-crepes.webp"
   }
 ]
