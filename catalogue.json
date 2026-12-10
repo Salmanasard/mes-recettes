@@ -491,5 +491,29 @@
       "basilic"
     ],
     "image": "images/totho-ionade.webp"
+  },
+  {
+    "title": "Gougères",
+    "category": "Apéritifs",
+    "url": "recettes/gougeres.html",
+    "ingredients": [
+      "eau",
+      "sel",
+      "beurre",
+      "farine",
+      "emmental",
+      "comté",
+      "beaufort",
+      "maroilles",
+      "œufs",
+      "poivre noir",
+      "cumin",
+      "paprika",
+      "origan",
+      "fromage frais",
+      "ciboulette",
+      "thon"
+    ],
+    "image": "images/gougeres.webp"
   }
 ]
