@@ -548,5 +548,26 @@
       "poivre"
     ],
     "image": "images/sauce-moutarde.webp"
+  },
+  {
+    "title": "Carottes Vichy",
+    "category": "Accompagnements",
+    "url": "recettes/carottes-vichy.html",
+    "ingredients": [
+      "carottes",
+      "beurre",
+      "eau",
+      "sucre",
+      "bouillon de poule",
+      "sel",
+      "poivre",
+      "crème fraîche",
+      "ciboulette",
+      "herbes de Provence",
+      "roquefort",
+      "curry",
+      "lait de coco"
+    ],
+    "image": "images/carottes-vichy.webp"
   }
 ]
