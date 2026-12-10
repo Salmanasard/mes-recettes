@@ -459,5 +459,18 @@
       "petits pois"
     ],
     "image": "images/paella-a-mame.webp"
+  },
+  {
+    "title": "Pop-corn à Mamé",
+    "category": "Desserts",
+    "url": "recettes/pop-corn-a-mame.html",
+    "ingredients": [
+      "maïs à éclater",
+      "sucre",
+      "eau",
+      "huile",
+      "amandes"
+    ],
+    "image": "images/pop-corn-a-mame.webp"
   }
 ]
