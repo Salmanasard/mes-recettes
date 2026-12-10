@@ -257,5 +257,143 @@
       "Sel et poivre"
     ],
     "image": "images/salade-oeufs-de-dragon.webp"
+  },
+  {
+    "title": "Saucisses momifiées",
+    "category": "Halloween",
+    "url": "recettes/saucisses-momifiees.html",
+    "ingredients": [
+      "saucisses précuites",
+      "pâte feuilletée",
+      "œuf",
+      "c. à café de moutarde"
+    ],
+    "image": "images/saucisses-momifiees.webp"
+  },
+  {
+    "title": "Œufs mimosa aux araignées",
+    "category": "Halloween",
+    "url": "recettes/oeufs-mimosa-aux-araignees.html",
+    "ingredients": [
+      "œufs",
+      "c. à soupe de mayonnaise",
+      "c. à café de moutarde",
+      "olives noires dénoyautées",
+      "sel et poivre"
+    ],
+    "image": "images/oeufs-mimosa-aux-araignees.webp"
+  },
+  {
+    "title": "Balais de sorcière",
+    "category": "Halloween",
+    "url": "recettes/balais-de-sorciere.html",
+    "ingredients": [
+      "bâtonnets de bretzel",
+      "g de fromage en tranches souples",
+      "brins de ciboulette"
+    ],
+    "image": "images/balais-de-sorciere.webp"
+  },
+  {
+    "title": "Poivrons maléfiques",
+    "category": "Halloween",
+    "url": "recettes/poivrons-malefiques.html",
+    "ingredients": [
+      "poivrons orange",
+      "g de bœuf haché",
+      "g de riz cuit",
+      "oignon",
+      "g de coulis de tomate",
+      "g de fromage râpé",
+      "c. à soupe d’huile d’olive",
+      "sel et poivre"
+    ],
+    "image": "images/poivrons-malefiques.webp"
+  },
+  {
+    "title": "Spaghettis des ténèbres",
+    "category": "Halloween",
+    "url": "recettes/spaghettis-des-tenebres.html",
+    "ingredients": [
+      "g de spaghettis à l’encre de seiche",
+      "g de gambas décortiquées",
+      "g de tomates cerises",
+      "gousses d’ail",
+      "c. à soupe d’huile d’olive",
+      "citron",
+      "persil, sel et poivre"
+    ],
+    "image": "images/spaghettis-des-tenebres.webp"
+  },
+  {
+    "title": "Doigts de sorcière",
+    "category": "Halloween",
+    "url": "recettes/doigts-de-sorciere.html",
+    "ingredients": [
+      "g de farine",
+      "g de beurre mou",
+      "g de sucre",
+      "œuf",
+      "amandes entières",
+      "g de confiture de framboises",
+      "sel"
+    ],
+    "image": "images/doigts-de-sorciere.webp"
+  },
+  {
+    "title": "Verrines du cimetière",
+    "category": "Halloween",
+    "url": "recettes/verrines-du-cimetiere.html",
+    "ingredients": [
+      "g de chocolat noir",
+      "ml de crème entière froide",
+      "g de biscuits Oreo",
+      "biscuits sablés",
+      "g de chocolat pour décorer"
+    ],
+    "image": "images/verrines-du-cimetiere.webp"
+  },
+  {
+    "title": "Yeux de monstres",
+    "category": "Halloween",
+    "url": "recettes/yeux-de-monstres.html",
+    "ingredients": [
+      "ml de crème liquide",
+      "g de sucre",
+      "g de gélatine",
+      "c. à café de vanille",
+      "kiwi",
+      "myrtilles",
+      "g de coulis de fruits rouges"
+    ],
+    "image": "images/yeux-de-monstres.webp"
+  },
+  {
+    "title": "Punch aux yeux flottants",
+    "category": "Halloween",
+    "url": "recettes/punch-aux-yeux-flottants.html",
+    "ingredients": [
+      "ml de jus de cranberry",
+      "ml de jus de litchi",
+      "ml de limonade",
+      "litchis dénoyautés",
+      "myrtilles",
+      "glaçons"
+    ],
+    "image": "images/punch-aux-yeux-flottants.webp"
+  },
+  {
+    "title": "Potion de sorcière",
+    "category": "Halloween",
+    "url": "recettes/potion-de-sorciere.html",
+    "ingredients": [
+      "ml de sirop de menthe",
+      "ml de jus de pomme",
+      "ml d’eau pétillante",
+      "citrons verts",
+      "feuilles de menthe",
+      "glaçons"
+    ],
+    "image": "images/potion-de-sorciere.webp"
   }
 ]
