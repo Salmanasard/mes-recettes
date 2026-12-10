@@ -588,5 +588,28 @@
       "parmesan"
     ],
     "image": "images/lasagnes-de-maquereaux.webp"
+  },
+  {
+    "title": "Cannellonis à la sicilienne",
+    "category": "Plats",
+    "url": "recettes/cannellonis-a-la-sicilienne.html",
+    "ingredients": [
+      "cannellonis",
+      "oignons",
+      "ail",
+      "bœuf haché",
+      "huile d’olive",
+      "concentré de tomate",
+      "coulis de tomate",
+      "sauce tomate",
+      "paprika",
+      "origan",
+      "mozzarella",
+      "parmesan",
+      "fromage râpé",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/cannellonis-a-la-sicilienne.webp"
   }
 ]
