@@ -421,7 +421,7 @@
     "category": "Plats",
     "url": "recettes/tarte-aux-poireaux-de-milie.html",
     "ingredients": [
-      "pâte feuilletée ou brisée",
+      "pâte brisée",
       "poireau",
       "chèvre",
       "allumettes ou lardons",
@@ -743,5 +743,20 @@
       "poivre"
     ],
     "image": "images/tarte-aux-oignons-de-roscoff.webp"
+  },
+  {
+    "title": "Magret de canard séché au poivre",
+    "category": "Apéritifs",
+    "url": "recettes/magret-de-canard-seche-au-poivre.html",
+    "ingredients": [
+      "magret de canard",
+      "gros sel de Guérande",
+      "poivre",
+      "herbes aromatiques",
+      "épices à viandes séchées",
+      "thym",
+      "piment d’Espelette"
+    ],
+    "image": "images/magret-de-canard-seche-au-poivre.webp"
   }
 ]
