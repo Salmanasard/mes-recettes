@@ -906,5 +906,20 @@
       "pois chiches"
     ],
     "image": "images/taboule-oriental.webp"
+  },
+  {
+    "title": "Rochers coco (Congolais)",
+    "category": "Desserts",
+    "url": "recettes/rochers-coco.html",
+    "ingredients": [
+      "noix de coco râpée",
+      "sucre",
+      "blancs d’œufs",
+      "sucre vanillé",
+      "sel",
+      "lait",
+      "chocolat noir"
+    ],
+    "image": "images/rochers-coco.webp"
   }
 ]
