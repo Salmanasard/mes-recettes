@@ -667,5 +667,26 @@
       "citron"
     ],
     "image": "images/saumon-gravlax.webp"
+  },
+  {
+    "title": "Tarte à la cancoillotte et saucisse de Morteau",
+    "category": "Plats",
+    "url": "recettes/tarte-cancoillotte-saucisse-morteau.html",
+    "ingredients": [
+      "saucisse de Morteau",
+      "pâte feuilletée",
+      "oignon",
+      "ail",
+      "pommes de terre",
+      "crème épaisse",
+      "lait",
+      "œufs",
+      "cancoillotte",
+      "sel",
+      "poivre",
+      "muscade",
+      "thym"
+    ],
+    "image": "images/tarte-cancoillotte-saucisse-morteau.webp"
   }
 ]
