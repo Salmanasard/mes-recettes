@@ -758,5 +758,25 @@
       "piment d’Espelette"
     ],
     "image": "images/magret-de-canard-seche-au-poivre.webp"
+  },
+  {
+    "title": "Papillotes de saumon",
+    "category": "Plats",
+    "url": "recettes/papillotes-de-saumon.html",
+    "ingredients": [
+      "saumon",
+      "tomates cerises",
+      "carottes",
+      "échalotes",
+      "champignons",
+      "courgette",
+      "aneth",
+      "citron",
+      "baies roses",
+      "sel",
+      "poivre",
+      "huile d’olive"
+    ],
+    "image": "images/papillotes-de-saumon.webp"
   }
 ]
