@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#faf5eb">
+    <title>Pâte brisée maison</title>
+    <link rel="icon" href="../icon-192.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="../style.css">
+    <script defer src="../script.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html">Les recettes de TOTO</a>
+      <button id="theme">Clair / sombre</button>
+    </header>
+    <main>
+      <h1>Pâte brisée maison</h1>
+      <img class="recipe-photo" src="../images/pate-brisee.webp" alt="Pâte brisée maison" width="600" height="450">
+      <p>Préparation : 10 min</p>
+      <label>
+        Nombre de pâtes
+        <input id="servings" type="number" min="1" max="30" value="1">
+      </label>
+      <button onclick="window.print()">Imprimer</button>
+
+      <h2>Ingrédients</h2>
+      <label><input type="checkbox"> <span data-qty="150">150</span> g de farine</label>
+      <label><input type="checkbox"> <span data-qty="75">75</span> g de beurre mou</label>
+      <label><input type="checkbox"> <span data-qty="0.25">0,25</span> c. à café de sel</label>
+      <label><input type="checkbox"> <span data-qty="4">4</span> cl d’eau</label>
+
+      <h2>Préparation</h2>
+      <p class="preparation-step">1. Mélanger la farine et le sel.</p>
+      <p class="preparation-step">2. Ajouter le beurre mou et pétrir.</p>
+      <p class="preparation-step">3. Incorporer l’eau et former une boule.</p>
+      <p class="preparation-step">4. Étaler la pâte.</p>
+    </main>
+  </body>
+</html>
