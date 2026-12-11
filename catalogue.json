@@ -870,5 +870,41 @@
       "tomates"
     ],
     "image": "images/tartare-saumon-avocat.webp"
+  },
+  {
+    "title": "Semoule de couscous",
+    "category": "Pâtes et préparations de base",
+    "url": "recettes/semoule-couscous.html",
+    "ingredients": [
+      "semoule de couscous moyenne",
+      "eau",
+      "huile d’olive",
+      "beurre",
+      "sel"
+    ],
+    "image": "images/semoule-couscous.webp"
+  },
+  {
+    "title": "Taboulé oriental sans raisins",
+    "category": "Entrées",
+    "url": "recettes/taboule-oriental.html",
+    "ingredients": [
+      "semoule de couscous",
+      "tomates fraîches",
+      "tomates concassées",
+      "poivron rouge",
+      "concombre",
+      "oignon rouge",
+      "échalotes",
+      "huile d’olive",
+      "citron",
+      "menthe",
+      "persil",
+      "sel",
+      "poivre",
+      "maïs",
+      "pois chiches"
+    ],
+    "image": "images/taboule-oriental.webp"
   }
 ]
