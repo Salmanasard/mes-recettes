@@ -778,5 +778,19 @@
       "huile d’olive"
     ],
     "image": "images/papillotes-de-saumon.webp"
+  },
+  {
+    "title": "Sauce béchamel",
+    "category": "Sauces",
+    "url": "recettes/sauce-bechamel.html",
+    "ingredients": [
+      "beurre",
+      "farine",
+      "lait",
+      "noix de muscade",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/sauce-bechamel.webp"
   }
 ]
