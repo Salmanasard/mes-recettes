@@ -980,5 +980,25 @@
       "Mayoli"
     ],
     "image": "images/mayonnaise-toto.webp"
+  },
+  {
+    "title": "Tomates farcies à la macédoine",
+    "category": "Entrées",
+    "url": "recettes/tomates-farcies-macedoine.html",
+    "ingredients": [
+      "tomates",
+      "macédoine de légumes",
+      "mayonnaise",
+      "moutarde",
+      "ciboulette",
+      "sel",
+      "poivre",
+      "thon",
+      "œufs",
+      "crevettes",
+      "jambon",
+      "cornichons"
+    ],
+    "image": "images/tomates-farcies-macedoine.webp"
   }
 ]
