@@ -959,5 +959,26 @@
       "poivre"
     ],
     "image": "images/oeufs-mimosa-thon.webp"
+  },
+  {
+    "title": "Mayonnaise à TOTO",
+    "category": "Sauces",
+    "url": "recettes/mayonnaise-toto.html",
+    "ingredients": [
+      "jaune d’œuf",
+      "vinaigre",
+      "moutarde",
+      "huile de tournesol",
+      "sel",
+      "poivre",
+      "ail",
+      "herbes fraîches",
+      "ciboulette",
+      "persil",
+      "estragon",
+      "aneth",
+      "Mayoli"
+    ],
+    "image": "images/mayonnaise-toto.webp"
   }
 ]
