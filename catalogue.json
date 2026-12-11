@@ -688,5 +688,43 @@
       "thym"
     ],
     "image": "images/tarte-cancoillotte-saucisse-morteau.webp"
+  },
+  {
+    "title": "Tarte à la tomate",
+    "category": "Plats",
+    "url": "recettes/tarte-a-la-tomate.html",
+    "ingredients": [
+      "pâte feuilletée",
+      "tomates",
+      "tomates cerises",
+      "oignon",
+      "moutarde",
+      "semoule fine",
+      "fromage râpé",
+      "chèvre",
+      "mozzarella",
+      "herbes de Provence",
+      "basilic",
+      "huile d’olive",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/tarte-a-la-tomate.webp"
+  },
+  {
+    "title": "Tarte au citron basilic meringuée",
+    "category": "Desserts",
+    "url": "recettes/tarte-citron-basilic-meringuee.html",
+    "ingredients": [
+      "farine",
+      "sucre",
+      "beurre",
+      "œufs",
+      "blancs d’œufs",
+      "sel",
+      "citron",
+      "basilic"
+    ],
+    "image": "images/tarte-citron-basilic-meringuee.webp"
   }
 ]
