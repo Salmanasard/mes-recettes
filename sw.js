@@ -1,9 +1,9 @@
-const CACHE = 'recettes-v1.7.32-r3';
+const CACHE = 'recettes-v1.8.0-r3';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
     './', './index.html', './style.css', './script.js', './script.js?rev=2',
-    './catalogue.json', './manifest.json', './icon-192.png', './icon-512.png'
+    './gallery.css', './gallery.js', './catalogue.json', './manifest.json', './icon-192.png', './icon-512.png'
   ])));
 });
 self.addEventListener('install', () => self.skipWaiting());
