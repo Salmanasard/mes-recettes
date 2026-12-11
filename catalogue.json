@@ -853,5 +853,22 @@
       "eau"
     ],
     "image": "images/pate-brisee.webp"
+  },
+  {
+    "title": "Tartare de saumon et d’avocat",
+    "category": "Entrées",
+    "url": "recettes/tartare-saumon-avocat.html",
+    "ingredients": [
+      "saumon",
+      "avocat",
+      "citron",
+      "huile d’olive",
+      "aneth",
+      "sel",
+      "poivre",
+      "roquette",
+      "tomates"
+    ],
+    "image": "images/tartare-saumon-avocat.webp"
   }
 ]
