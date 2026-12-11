@@ -841,5 +841,17 @@
       "rhubarbe"
     ],
     "image": "images/tarte-rhubarbe-creme-amandes.webp"
+  },
+  {
+    "title": "Pâte brisée maison",
+    "category": "Pâtes et préparations de base",
+    "url": "recettes/pate-brisee.html",
+    "ingredients": [
+      "farine",
+      "beurre",
+      "sel",
+      "eau"
+    ],
+    "image": "images/pate-brisee.webp"
   }
 ]
