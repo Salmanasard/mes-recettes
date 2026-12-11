@@ -726,5 +726,22 @@
       "basilic"
     ],
     "image": "images/tarte-citron-basilic-meringuee.webp"
+  },
+  {
+    "title": "Tarte aux oignons de Roscoff",
+    "category": "Plats",
+    "url": "recettes/tarte-aux-oignons-de-roscoff.html",
+    "ingredients": [
+      "pâte brisée",
+      "oignons de Roscoff",
+      "crème fraîche",
+      "farine",
+      "fromage râpé",
+      "œufs",
+      "beurre demi-sel",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/tarte-aux-oignons-de-roscoff.webp"
   }
 ]
