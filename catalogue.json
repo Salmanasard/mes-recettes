@@ -921,5 +921,43 @@
       "chocolat noir"
     ],
     "image": "images/rochers-coco.webp"
+  },
+  {
+    "title": "Salade de pommes de terre au thon",
+    "category": "Entrées",
+    "url": "recettes/salade-pommes-de-terre-thon.html",
+    "ingredients": [
+      "pommes de terre",
+      "thon au naturel",
+      "œufs",
+      "oignon rouge",
+      "cornichons",
+      "persil",
+      "huile d’olive",
+      "vinaigre de vin",
+      "moutarde de Dijon",
+      "sel",
+      "poivre",
+      "olives noires",
+      "câpres",
+      "radis",
+      "mayonnaise"
+    ],
+    "image": "images/salade-pommes-de-terre-thon.webp"
+  },
+  {
+    "title": "Œufs mimosa au thon",
+    "category": "Entrées",
+    "url": "recettes/oeufs-mimosa-thon.html",
+    "ingredients": [
+      "œufs",
+      "thon au naturel",
+      "mayonnaise",
+      "moutarde de Dijon",
+      "ciboulette",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/oeufs-mimosa-thon.webp"
   }
 ]
