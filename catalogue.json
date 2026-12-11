@@ -792,5 +792,21 @@
       "poivre"
     ],
     "image": "images/sauce-bechamel.webp"
+  },
+  {
+    "title": "Pâtes carbonara",
+    "category": "Plats",
+    "url": "recettes/pates-carbonara.html",
+    "ingredients": [
+      "spaghettis",
+      "pâtes",
+      "lardons fumés",
+      "crème fraîche",
+      "jaunes d’œufs",
+      "parmesan",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/pates-carbonara.webp"
   }
 ]
