@@ -825,5 +825,21 @@
       "cassonade"
     ],
     "image": "images/gateau-moelleux-aux-pommes.webp"
+  },
+  {
+    "title": "Tarte à la rhubarbe et à la crème d’amandes",
+    "category": "Desserts",
+    "url": "recettes/tarte-rhubarbe-creme-amandes.html",
+    "ingredients": [
+      "farine",
+      "beurre",
+      "eau",
+      "sel",
+      "sucre de canne blond",
+      "œufs",
+      "poudre d’amandes",
+      "rhubarbe"
+    ],
+    "image": "images/tarte-rhubarbe-creme-amandes.webp"
   }
 ]
