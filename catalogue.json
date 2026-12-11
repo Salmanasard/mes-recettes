@@ -627,5 +627,30 @@
       "poivre"
     ],
     "image": "images/pommes-de-terre-roties-au-four.webp"
+  },
+  {
+    "title": "Samoussas de lentilles corail",
+    "category": "Apéritifs",
+    "url": "recettes/samoussas-de-lentilles-corail.html",
+    "ingredients": [
+      "lentilles corail",
+      "échalote",
+      "ail",
+      "carotte",
+      "persil plat",
+      "purée de tomate",
+      "concentré de tomate",
+      "poivre noir",
+      "sel",
+      "feuilles de brick",
+      "yaourt",
+      "piment",
+      "paprika",
+      "curry",
+      "curcuma",
+      "herbes fraîches",
+      "huile d’olive"
+    ],
+    "image": "images/samoussas-de-lentilles-corail.webp"
   }
 ]
