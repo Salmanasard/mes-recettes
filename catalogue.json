@@ -1000,5 +1000,28 @@
       "cornichons"
     ],
     "image": "images/tomates-farcies-macedoine.webp"
+  },
+  {
+    "title": "Salade de pois chiches à l'orientale",
+    "category": "Entrées",
+    "url": "recettes/salade-pois-chiches-orientale.html",
+    "ingredients": [
+      "pois chiches",
+      "tomates",
+      "concombre",
+      "poivron rouge",
+      "oignon rouge",
+      "ail",
+      "huile d’olive",
+      "citron",
+      "cumin",
+      "paprika",
+      "piment d’Espelette",
+      "coriandre",
+      "persil",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/salade-pois-chiches-orientale.webp"
   }
 ]
