@@ -611,5 +611,21 @@
       "poivre"
     ],
     "image": "images/cannellonis-a-la-sicilienne.webp"
+  },
+  {
+    "title": "Pommes de terre rôties au four",
+    "category": "Accompagnements",
+    "url": "recettes/pommes-de-terre-roties-au-four.html",
+    "ingredients": [
+      "pommes de terre",
+      "huile d’olive",
+      "paprika",
+      "curcuma",
+      "curry",
+      "herbes de Provence",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/pommes-de-terre-roties-au-four.webp"
   }
 ]
