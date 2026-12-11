@@ -652,5 +652,20 @@
       "huile d’olive"
     ],
     "image": "images/samoussas-de-lentilles-corail.webp"
+  },
+  {
+    "title": "Saumon gravlax",
+    "category": "Apéritifs",
+    "url": "recettes/saumon-gravlax.html",
+    "ingredients": [
+      "saumon",
+      "cassonade",
+      "gros sel",
+      "aneth",
+      "baies roses",
+      "poivre de Sichuan",
+      "citron"
+    ],
+    "image": "images/saumon-gravlax.webp"
   }
 ]
