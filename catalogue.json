@@ -808,5 +808,22 @@
       "poivre"
     ],
     "image": "images/pates-carbonara.webp"
+  },
+  {
+    "title": "Gâteau moelleux aux pommes",
+    "category": "Desserts",
+    "url": "recettes/gateau-moelleux-aux-pommes.html",
+    "ingredients": [
+      "pommes",
+      "farine",
+      "sucre",
+      "beurre demi-sel",
+      "œufs",
+      "levure chimique",
+      "sucre vanillé",
+      "beurre",
+      "cassonade"
+    ],
+    "image": "images/gateau-moelleux-aux-pommes.webp"
   }
 ]
