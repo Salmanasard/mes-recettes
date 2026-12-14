@@ -1023,5 +1023,21 @@
       "poivre"
     ],
     "image": "images/salade-pois-chiches-orientale.webp"
+  },
+  {
+    "title": "Tarte aux poires à la crème d’amandes",
+    "category": "Desserts",
+    "url": "recettes/tarte-poires-creme-amandes.html",
+    "ingredients": [
+      "beurre",
+      "sucre semoule",
+      "œufs",
+      "poudre d’amandes",
+      "vanille",
+      "rhum",
+      "poires au sirop",
+      "pâte brisée"
+    ],
+    "image": "images/tarte-poires-creme-amandes.webp"
   }
 ]
