@@ -1,51 +1,34 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172522">
-<link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gnirb¡">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gnirb-theme")==="light"?"light":"dark"}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
-<title>Gnirb¡ V2.1</title>
-<header>
-<h1>Gnirb¡ <small>V2.1</small>
-</h1>
-<button id="theme" type="button" aria-label="Changer de thème" title="Changer de thème">☀</button>
-<select id="lists" aria-label="Liste">
-</select>
-<button id="create" disabled>Nouvelle liste</button>
-<button id="join" disabled>Rejoindre une liste</button>
-<button id="share" disabled>Partager</button>
-<button id="delete" disabled>Supprimer la liste</button>
-</header>
-<main>
-<div id="invite-panel" hidden>
-<p>Lien privé : toute personne qui le possède peut rejoindre la liste.</p>
-<input id="invite-url" readonly aria-label="Lien privé" style="width:100%;box-sizing:border-box">
-<button id="invite-copy" type="button">Copier le lien</button> <button id="invite-close" type="button">Fermer</button>
-</div>
-<p id="status" role="status">Connexion…</p>
-<form id="add">
-  <input id="search" type="text" placeholder="Rechercher ou ajouter un article" aria-label="Rechercher ou ajouter un article" maxlength="100" enterkeyhint="done" autocomplete="off" required>
-</form>
-<h2>À acheter</h2>
-<section id="todo">
-</section>
-<h2>Produits fréquents</h2>
-<p id="frequent-empty">Les produits les plus utilisés apparaîtront ici.</p>
-<section id="frequent">
-</section>
-<h2>Catalogue</h2>
-<section id="catalog">
-</section>
-</main>
-<script src="theme.js">
-</script>
-<script type="module" src="app.js?v=21">
-</script>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#faf5eb">
+    <meta name="apple-mobile-web-app-title" content="Les recettes à TOTO ! 😋">
+    <title>Les recettes à TOTO ! 😋</title>
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js?rev=4">
+    </script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html">Les recettes à TOTO ! 😋 <small>V1.8.2</small>
+      </a>
+      <button id="theme">Clair / sombre</button>
+    </header>
+    <main>
+      <h1>Les recettes à TOTO ! 😋</h1>
+      <form id="search-form" role="search">
+        <input id="search" type="search" enterkeyhint="search" placeholder="Recette ou ingrédient" aria-label="Recherche">
+      </form>
+      <nav id="category" aria-label="Catégories">
+      </nav>
+      <section id="catalogue" aria-live="polite">
+      </section>
+    </main>
+  </body>
 </html>

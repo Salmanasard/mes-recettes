@@ -1302,15 +1302,18 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
     }
   });
 })();
+
 // Titre commun à toutes les pages.
 ;(() => {
   const siteTitle = 'Les recettes à TOTO ! 😋';
-
   const headerLink = document.querySelector('header a');
 
   if (headerLink) {
     const version = headerLink.textContent.match(/V\d+\.\d+\.\d+/i);
-    headerLink.textContent = siteTitle + (version ? ' ' + version[0] : '');
+    const small = headerLink.querySelector('small');
+    headerLink.textContent = siteTitle;
+    if (small) headerLink.append(' ', small);
+    else if (version) headerLink.append(' ' + version[0]);
   }
 
   if (document.querySelector('#catalogue')) {
