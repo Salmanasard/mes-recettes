@@ -1,27 +1,3 @@
-const CACHE = 'recettes-v1.8.2-r3';
+const C='courses-v21';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','style.css','app.js?v=21','theme.js','catalogue.json','manifest.json','icon-192.png','icon-512.png']))));self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin===location.origin&&e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll([
-    './', './index.html', './style.css', './script.js', './script.js?rev=2',
-    './gallery.css', './gallery.js', './catalogue.json', './manifest.json', './icon-192.png', './icon-512.png'
-  ])));
-});
-self.addEventListener('install', () => self.skipWaiting());
-
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k.startsWith('recettes-') && k !== CACHE).map(k => caches.delete(k))
-  )));
-});
-
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => {
-    if (r.ok) {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-    }
-    return r;
-  }).catch(() => caches.match(e.request).then(r => r || Response.error())));
-});
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('courses-v')&&k!==C).map(k=>caches.delete(k))))])));
