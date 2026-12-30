@@ -1039,5 +1039,24 @@
       "pâte brisée"
     ],
     "image": "images/tarte-poires-creme-amandes.webp"
+  },
+  {
+    "title": "Gâteau moelleux aux kiwis et graines de pavot",
+    "category": "Desserts",
+    "url": "recettes/gateau-kiwis-pavot.html",
+    "ingredients": [
+      "kiwis",
+      "œufs",
+      "farine",
+      "sucre",
+      "beurre",
+      "yaourt nature",
+      "sucre vanillé",
+      "levure chimique",
+      "graines de pavot",
+      "sel",
+      "poudre d’amandes"
+    ],
+    "image": "images/gateau-kiwis-pavot.webp"
   }
 ]
