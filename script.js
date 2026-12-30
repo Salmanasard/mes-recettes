@@ -1269,7 +1269,8 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
 // Maintien de l’écran allumé : verrou natif et secours vidéo pour Opera/HarmonyOS.
 ;(() => {
   const header = document.querySelector('header');
-  if (!header) return;
+  // Le catalogue n’a pas besoin de maintenir l’écran allumé.
+  if (!header || !/\/recettes\/[^/]+\.html$/i.test(location.pathname)) return;
 
   const button = document.createElement('button');
   button.type = 'button';

@@ -1,10 +1,10 @@
-const CACHE = 'recettes-v1.9.0-r1';
+const CACHE = 'recettes-v1.9.0-r2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
     './', './index.html', './style.css', './script.js', './script.js?rev=2', './script.js?rev=3', './script.js?rev=4', './script.js?rev=5',
     './gallery.css', './gallery.js', './catalogue.json', './manifest.json', './icon-192.png', './icon-512.png'
-  ])));
+  ].map(url => new Request(url, { cache: 'reload' })))));
 });
 self.addEventListener('install', () => self.skipWaiting());
 
