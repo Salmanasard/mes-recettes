@@ -1266,26 +1266,275 @@ const dialog=document.createElement('dialog');dialog.className='share-dialog';di
 const input=dialog.querySelector('input'),status=dialog.querySelector('p');button.onclick=()=>{const url=new URL(location.href);url.hash='';url.search='';input.value=url.href;status.textContent='';const canvas=dialog.querySelector('canvas');try{const qr=new QR(-1,1);qr.addData(url.href);qr.make();const n=qr.getModuleCount(),s=8;canvas.width=canvas.height=(n+8)*s;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*s,(y+4)*s,s,s);canvas.hidden=false}catch(e){canvas.hidden=true;status.textContent='QR code indisponible.'}dialog.showModal()};dialog.querySelector('.close').onclick=()=>dialog.close();dialog.querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);dialog.close()}catch{input.select();status.textContent='Copiez le lien sélectionné.'}};
 })();
 
-// Maintenir l’écran allumé tant que la page est visible.
-;(()=>{
-  if (!('wakeLock' in navigator)) return;
-  let lock=null, pending=false, active=true;
-  async function keepAwake(){
-    if (!active || document.visibilityState!=='visible' || pending || (lock && !lock.released)) return;
-    pending=true;
-    try {
-      const next=await navigator.wakeLock.request('screen');
-      if (!active || document.visibilityState!=='visible') { await next.release(); return; }
-      lock=next;
-      next.addEventListener('release',()=>{if(lock===next) lock=null;});
-    } catch(e) { /* Batterie faible, permission ou navigateur : fonctionnement normal. */ }
-    finally { pending=false; }
+// Maintien de l’écran allumé : verrou natif et secours vidéo pour Opera/HarmonyOS.
+;(() => {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'wake-status';
+  header.append(button);
+
+  const nativeAvailable = typeof navigator.wakeLock?.request === 'function';
+  let active = true;
+  let lock = null;
+  let nativePending = false;
+  let nativeFailed = false;
+  let forceFallback = false;
+  try {
+    forceFallback = sessionStorage.getItem('recettes-wake-fallback') === '1';
+  } catch (error) {}
+  let video = null;
+  let videoPending = false;
+
+  function visible() {
+    return active && document.visibilityState === 'visible';
   }
-  function release(){if(lock){const old=lock;lock=null;old.release().catch(()=>{});}}
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();else release();});
-  window.addEventListener('pagehide',()=>{active=false;release();});
-  window.addEventListener('pageshow',()=>{active=true;keepAwake();});
-  document.addEventListener('pointerdown',keepAwake,{passive:true});
+
+  function wantsFallback() {
+    return !nativeAvailable || nativeFailed || forceFallback;
+  }
+
+  function status() {
+    if (!visible()) {
+      button.textContent = 'Écran : en pause';
+      button.title = 'Le maintien reprend au retour sur la page.';
+    } else if (lock && !lock.released) {
+      button.textContent = 'Écran : verrouillé';
+      button.title = 'Verrou natif actif. Toucher pour essayer le mode de secours.';
+    } else if (wantsFallback() && video && !video.paused && !videoPending && !video.error) {
+      button.textContent = 'Écran : secours';
+      button.title = forceFallback && nativeAvailable
+        ? 'Vidéo silencieuse en lecture. Toucher pour revenir au verrou natif.'
+        : 'Vidéo silencieuse en lecture. Le maintien dépend du navigateur.';
+    } else if (nativePending || videoPending) {
+      button.textContent = 'Écran : activation…';
+      button.title = 'Tentative de maintien de l’écran.';
+    } else {
+      button.textContent = 'Écran : activer';
+      button.title = 'Toucher pour tenter de maintenir l’écran allumé.';
+    }
+  }
+
+  function getVideo() {
+    if (video) return video;
+
+    // Deux formats locaux intégrés : aucun son ni téléchargement externe.
+    const sources = [
+      ['video/mp4',
+        'AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANKbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAA' +
+        'AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAA' +
+        'AnV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAA' +
+        'AAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHtbWRpYQAAACBtZGhk' +
+        'AAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABmG1p' +
+        'bmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAVhzdGJsAAAAuHN0c2QA' +
+        'AAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MS4xOS4xMDEgbGli' +
+        'eDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMAKDxImSABAAVoy4PLIAAAABBwYXNwAAAA' +
+        'AQAAAAEAAAAUYnRydAAAAAAAABFkAAAAAAAAABhzdHRzAAAAAAAAAAEAAAAKAAAIAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0' +
+        'c2MAAAAAAAAAAQAAAAEAAAAKAAAAAQAAADxzdHN6AAAAAAAAAAAAAAAKAAADVAAAAAgAAAAJAAAASgAAAD0AAAAIAAAALQAAAAkA' +
+        'AAAJAAAAJgAAABRzdGNvAAAAAAAAAAEAAAN6AAAAYXVkdGEAAABZbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAA' +
+        'AAAAAAAAAAAsaWxzdAAAACSpdG9vAAAAHGRhdGEAAAABAAAAAExhdmY2MS43LjEwMwAAAAhmcmVlAAAEYW1kYXQAAAJwBgX//2zc' +
+        'Rem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29w' +
+        'eWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9' +
+        'MyBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MTExIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4' +
+        'ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZh' +
+        'c3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRz' +
+        'PTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVz' +
+        'PTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj01IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhl' +
+        'YWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRp' +
+        'bz0xLjQwIGFxPTE6MS4wMACAAAAA3GWIhH8QxVgYEL8ARTYZCAACAHWossiygACUF6KShhFN4X1z/8VCHZALoGhwDFgKrV4ySBmM' +
+        'cJr738zhCU4uKdi+g1pXHfpYmfIY8xcBn/2BENulp2wafFU/6yQaYUZ5PpeR6vW4XxwVTFjMnq9QAfGcxFPB/e/3ywDxzHbnAErv' +
+        '/vgwAIAAgNIYYAAgAgQAyABuwyjRKlF8McVEGgJmLRQK4n2DJG3EAHZTf3WgAoLHHQKtWnu4AI0a5oTZnBHIEuEweITpZOmhO5E1' +
+        'hQIRdDn/2ADlJi0fBcJ0P/0AAAAEQZo56gAAAAVBmlR6gAAAAEZBmmP+FpMAXQHjgBGgytX8CUI2V6vhAAHQFa0LNgBPAANvSABw' +
+        'PsnwdiCQjCQhDikJ4AHjwpPIIQ3jJI/fB99bY/eVXcOAAAAAOUGagXqvD9ZPwJQmRvV/Bj4QAIvpCIkYACkiE2IYc9nIHh289ObI' +
+        'vX3gAT7bZmIT70gvFY+N/em0uAAAAARBmqF1AAAAKUGawJ/hbAoDyUvAIxXTl74Qn5RADgheRPu0GxW9x3rfgCK++Ox9Bgh4AAAA' +
+        'BUGa4J1AAAAABUGbAEdQAAAAIkGbIFf4W8C5ypeAradUGvfAFZ+lP8Djhn+++PCXDiv2GsA='],
+      ['video/webm',
+        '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']
+    ];
+
+    video = document.createElement('video');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.preload = 'auto';
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('aria-hidden', 'true');
+    video.tabIndex = -1;
+    video.style.cssText = 'position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:.01;pointer-events:none;';
+
+    for (const [type, data] of sources) {
+      const source = document.createElement('source');
+      source.type = type;
+      source.src = 'data:' + type + ';base64,' + data;
+      video.append(source);
+    }
+
+    for (const event of ['playing', 'pause', 'error', 'ended']) {
+      video.addEventListener(event, status);
+    }
+
+    document.body.append(video);
+    return video;
+  }
+
+  function stopVideo() {
+    if (video) video.pause();
+  }
+
+  async function startVideo() {
+    if (!visible() || !wantsFallback() || videoPending) return;
+    const player = getVideo();
+    if (!player.paused && !player.error) {
+      status();
+      return;
+    }
+
+    videoPending = true;
+    status();
+
+    try {
+      await player.play();
+      if (!visible() || !wantsFallback()) player.pause();
+    } catch (error) {
+      // Certains navigateurs exigent une interaction avant la lecture.
+    } finally {
+      videoPending = false;
+      status();
+    }
+  }
+
+  function releaseNative() {
+    if (!lock) return;
+    const previous = lock;
+    lock = null;
+    if (!previous.released) previous.release().catch(() => {});
+  }
+
+  async function keepAwake() {
+    if (!visible()) return;
+
+    if (wantsFallback()) {
+      releaseNative();
+      startVideo();
+      return;
+    }
+
+    if (nativePending || (lock && !lock.released)) return;
+
+    nativePending = true;
+    status();
+
+    try {
+      const next = await navigator.wakeLock.request('screen');
+
+      if (!visible() || wantsFallback()) {
+        await next.release();
+        return;
+      }
+
+      if (next.released) {
+        nativeFailed = true;
+        return;
+      }
+
+      lock = next;
+      stopVideo();
+
+      next.addEventListener('release', () => {
+        if (lock !== next) return;
+        lock = null;
+
+        if (visible()) {
+          nativeFailed = true;
+          startVideo();
+        }
+        status();
+      });
+    } catch (error) {
+      nativeFailed = true;
+    } finally {
+      nativePending = false;
+      if (visible() && wantsFallback()) startVideo();
+      status();
+    }
+  }
+
+  function suspend() {
+    releaseNative();
+    stopVideo();
+    status();
+  }
+
+  function resume() {
+    nativeFailed = false;
+    keepAwake();
+  }
+
+  button.addEventListener('click', () => {
+    if (lock && !lock.released) {
+      // Permet de tester le secours même si Opera annonce un verrou actif.
+      forceFallback = true;
+      try {
+        sessionStorage.setItem('recettes-wake-fallback', '1');
+      } catch (error) {}
+      releaseNative();
+    } else if (forceFallback && nativeAvailable && video && !video.paused && !videoPending && !video.error) {
+      forceFallback = false;
+      nativeFailed = false;
+      try {
+        sessionStorage.removeItem('recettes-wake-fallback');
+      } catch (error) {}
+      stopVideo();
+    }
+    keepAwake();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (visible()) resume();
+    else suspend();
+  });
+
+  window.addEventListener('pagehide', () => {
+    active = false;
+    suspend();
+  });
+
+  window.addEventListener('pageshow', () => {
+    active = true;
+    resume();
+  });
+
+  // Le premier toucher permet de relancer une lecture refusée au chargement.
+  document.addEventListener('click', event => {
+    if (!button.contains(event.target)) keepAwake();
+  }, { passive: true });
+
+  status();
   keepAwake();
 })();
 
