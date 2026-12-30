@@ -1266,7 +1266,7 @@ const dialog=document.createElement('dialog');dialog.className='share-dialog';di
 const input=dialog.querySelector('input'),status=dialog.querySelector('p');button.onclick=()=>{const url=new URL(location.href);url.hash='';url.search='';input.value=url.href;status.textContent='';const canvas=dialog.querySelector('canvas');try{const qr=new QR(-1,1);qr.addData(url.href);qr.make();const n=qr.getModuleCount(),s=8;canvas.width=canvas.height=(n+8)*s;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*s,(y+4)*s,s,s);canvas.hidden=false}catch(e){canvas.hidden=true;status.textContent='QR code indisponible.'}dialog.showModal()};dialog.querySelector('.close').onclick=()=>dialog.close();dialog.querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);dialog.close()}catch{input.select();status.textContent='Copiez le lien sélectionné.'}};
 })();
 
-// Maintien de l’écran allumé uniquement sur les fiches recettes.
+// Veille : commande manuelle sur les fiches recettes uniquement.
 ;(() => {
   const header = document.querySelector('header');
   if (!header || !/\/recettes\/[^/]+\.html$/i.test(location.pathname)) return;
@@ -1276,64 +1276,58 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
   button.id = 'wake-status';
   header.append(button);
 
-  const nativeAvailable = typeof navigator.wakeLock?.request === 'function';
-  let mode = nativeAvailable ? 'native' : 'fallback';
-  try {
-    if (sessionStorage.getItem('recettes-wake-fallback') === '1') mode = 'fallback';
-  } catch (error) {}
-
-  let active = true;
-  let lock = null;
   let video = null;
-  let nativePending = false;
-  let videoPending = false;
-  let videoError = false;
-  let generation = 0;
+  let playing = false;
+  let message = null;
 
-  function visible() {
-    return active && document.visibilityState === 'visible';
+  function updateButton() {
+    button.textContent = playing ? 'Veille désactivée' : 'Veille active';
+    button.setAttribute('aria-pressed', String(playing));
+    button.title = playing
+      ? 'Toucher pour rétablir la mise en veille normale.'
+      : 'Toucher pour empêcher la mise en veille.';
+
+    // État normal : style du thème. Veille désactivée : fond plus sombre.
+    button.style.backgroundColor = playing ? '#0b1512' : '';
+    button.style.color = playing ? '#ffffff' : '';
+    button.style.borderColor = playing ? '#53655d' : '';
   }
 
-  function updateStatus() {
-    let label;
-    let hint;
+  function clearMessage() {
+    if (message) {
+      message.remove();
+      message = null;
+    }
+  }
 
-    if (mode === 'off') {
-      label = 'Écran : désactivé';
-      hint = 'Toucher pour réactiver le maintien de l’écran.';
-    } else if (!visible()) {
-      label = 'Écran : en pause';
-      hint = 'Le maintien reprendra au retour sur cette fiche.';
-    } else if (mode === 'native' && lock && !lock.released) {
-      label = 'Écran : verrou natif';
-      hint = 'Verrou accordé par le navigateur. Toucher pour essayer le secours.';
-    } else if (mode === 'native' && nativePending) {
-      label = 'Écran : verrou en cours…';
-      hint = 'Toucher pour passer directement au secours.';
-    } else if (mode === 'fallback' && videoPending) {
-      label = 'Écran : secours en cours…';
-      hint = 'Toucher pour arrêter la tentative.';
-    } else if (mode === 'fallback' && video && !video.paused && !video.error && !videoError) {
-      label = 'Écran : secours en lecture';
-      hint = 'Vidéo silencieuse en lecture. Le blocage reste dépendant du système. Toucher pour arrêter.';
-    } else if (mode === 'fallback' && videoError) {
-      label = 'Écran : secours refusé';
-      hint = 'Opera n’a pas lancé la lecture. Toucher pour réessayer.';
-    } else {
-      label = 'Écran : activer le secours';
-      hint = 'Toucher pour lancer la solution de secours.';
+  function stopVideo() {
+    const previous = video;
+    video = null;
+    playing = false;
+    button.removeAttribute('aria-busy');
+
+    if (previous) {
+      previous.pause();
+      previous.remove();
     }
 
-    button.textContent = label;
-    button.title = hint;
+    clearMessage();
+    updateButton();
   }
 
-  function getVideo() {
-    if (video) return video;
+  function fail(player) {
+    if (video !== player) return;
+    stopVideo();
 
-    // Vidéo avec piste audio silencieuse : pas de son audible.
-    // La lecture n’est pas déclarée muette, car Chromium peut alors
-    // ignorer les vidéos miniatures pour le maintien de l’écran.
+    message = document.createElement('span');
+    message.setAttribute('role', 'status');
+    message.textContent = 'Maintien de l’écran impossible. Réessaie.';
+    header.append(message);
+  }
+
+  function createVideo() {
+    // Mêmes fichiers que dans le secours validé sur la tablette :
+    // vidéo miniature, avec une piste audio silencieuse non mise en sourdine.
     const sources = [
       ['video/mp4',
         'AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAeDbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAA' +
@@ -1438,173 +1432,87 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
         'IHCgnKGTggfRAGgHyXnIyVfAohIj+lkgcHWihADN/mAcU7trkbuPs4EAt4r3gQHxggJk8IEX']
     ];
 
-    video = document.createElement('video');
-    video.muted = false;
-    video.defaultMuted = false;
-    video.volume = 1;
-    video.playsInline = true;
-    video.loop = true;
-    video.preload = 'auto';
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.setAttribute('aria-hidden', 'true');
-    video.tabIndex = -1;
-    video.style.cssText = 'position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:.01;pointer-events:none;';
+    const player = document.createElement('video');
+    player.muted = false;
+    player.defaultMuted = false;
+    player.volume = 1;
+    player.playsInline = true;
+    player.loop = true;
+    player.preload = 'auto';
+    player.setAttribute('playsinline', '');
+    player.setAttribute('webkit-playsinline', '');
+    player.setAttribute('aria-hidden', 'true');
+    player.tabIndex = -1;
+    player.style.cssText = 'position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:.01;pointer-events:none;';
 
     for (const [type, data] of sources) {
       const source = document.createElement('source');
       source.type = type;
       source.src = 'data:' + type + ';base64,' + data;
-      video.append(source);
+      player.append(source);
     }
 
-    for (const event of ['playing', 'pause', 'error', 'ended']) {
-      video.addEventListener(event, updateStatus);
+    player.addEventListener('playing', () => {
+      if (video !== player || document.visibilityState !== 'visible') return;
+      playing = true;
+      button.removeAttribute('aria-busy');
+      updateButton();
+    });
+
+    player.addEventListener('error', () => fail(player));
+    for (const event of ['pause', 'ended']) {
+      player.addEventListener(event, () => {
+        if (video === player && playing) stopVideo();
+      });
     }
 
-    document.body.append(video);
-    return video;
-  }
-
-  function releaseNative() {
-    if (!lock) return;
-    const previous = lock;
-    lock = null;
-    if (!previous.released) previous.release().catch(() => {});
-  }
-
-  function stopVideo() {
-    if (video) video.pause();
-  }
-
-  function suspend() {
-    generation++;
-    nativePending = false;
-    videoPending = false;
-    releaseNative();
-    stopVideo();
-    updateStatus();
+    document.body.append(player);
+    return player;
   }
 
   async function startVideo() {
-    if (!visible() || mode !== 'fallback' || videoPending) return;
+    if (video || document.visibilityState !== 'visible') return;
+    clearMessage();
 
-    const player = getVideo();
-    if (!player.paused && !player.error && !videoError) {
-      updateStatus();
-      return;
-    }
-
-    const current = generation;
-    videoPending = true;
-    videoError = false;
-    updateStatus();
+    const player = createVideo();
+    video = player;
+    button.setAttribute('aria-busy', 'true');
 
     try {
-      // Appel direct : conserve le geste utilisateur quand il est requis.
+      // Appel effectué directement à la suite du clic utilisateur.
       await player.play();
-      if (!visible() || mode !== 'fallback') player.pause();
-    } catch (error) {
-      if (current === generation) videoError = true;
-    } finally {
-      if (current === generation) {
-        videoPending = false;
-        updateStatus();
-      }
-    }
-  }
 
-  async function startNative() {
-    if (!visible() || mode !== 'native' || nativePending || (lock && !lock.released)) return;
-
-    const current = generation;
-    nativePending = true;
-    updateStatus();
-
-    try {
-      const next = await navigator.wakeLock.request('screen');
-      if (current !== generation || !visible() || mode !== 'native') {
-        if (!next.released) await next.release();
+      if (video !== player || document.visibilityState !== 'visible') {
+        player.pause();
         return;
       }
 
-      if (next.released) {
-        mode = 'fallback';
-        return;
+      if (!player.paused && !player.error) {
+        playing = true;
+        button.removeAttribute('aria-busy');
+        updateButton();
+      } else {
+        fail(player);
       }
-
-      lock = next;
-      next.addEventListener('release', () => {
-        if (lock !== next) return;
-        lock = null;
-        if (visible() && mode === 'native') {
-          mode = 'fallback';
-        }
-        updateStatus();
-      });
     } catch (error) {
-      if (current === generation) mode = 'fallback';
-    } finally {
-      if (current === generation) {
-        nativePending = false;
-        updateStatus();
-      }
+      fail(player);
     }
-  }
-
-  function resume() {
-    if (!visible()) return;
-    if (mode === 'native') startNative();
-    else if (mode === 'fallback') startVideo();
-    else updateStatus();
-  }
-
-  function switchMode(nextMode) {
-    mode = nextMode;
-    suspend();
-    resume();
   }
 
   button.addEventListener('click', () => {
-    if (mode === 'native') {
-      try {
-        sessionStorage.setItem('recettes-wake-fallback', '1');
-      } catch (error) {}
-      switchMode('fallback');
-    } else if (mode === 'off') {
-      // Repartir du verrou natif lorsqu’il existe.
-      try {
-        sessionStorage.removeItem('recettes-wake-fallback');
-      } catch (error) {}
-      switchMode(nativeAvailable ? 'native' : 'fallback');
-    } else if (videoPending || (video && !video.paused && !videoError)) {
-      switchMode('off');
-    } else {
-      // Une lecture initiale peut être bloquée sans geste utilisateur.
-      try {
-        sessionStorage.setItem('recettes-wake-fallback', '1');
-      } catch (error) {}
-      startVideo();
-    }
+    if (video) stopVideo();
+    else startVideo();
   });
 
+  // Aucun état conservé : quitter la fiche ou masquer l’application
+  // rétablit la mise en veille normale, même lors d’un retour arrière.
   document.addEventListener('visibilitychange', () => {
-    if (visible()) resume();
-    else suspend();
+    if (document.visibilityState !== 'visible') stopVideo();
   });
+  window.addEventListener('pagehide', stopVideo);
+  window.addEventListener('pageshow', stopVideo);
 
-  window.addEventListener('pagehide', () => {
-    active = false;
-    suspend();
-  });
-
-  window.addEventListener('pageshow', () => {
-    active = true;
-    resume();
-  });
-
-  updateStatus();
-  resume();
+  updateButton();
 })();
 
 // Quitter la saisie et afficher les résultats avec Entrée.
