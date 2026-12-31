@@ -1073,5 +1073,25 @@
       "poivre"
     ],
     "image": "images/sauce-beurre-citron.webp"
+  },
+  {
+    "title": "Noix de Saint-Jacques poêlées, riz et petits légumes",
+    "category": "Plats",
+    "url": "recettes/noix-de-saint-jacques.html",
+    "ingredients": [
+      "noix de Saint-Jacques fraîches",
+      "beurre",
+      "huile neutre",
+      "fleur de sel",
+      "poivre",
+      "riz blanc",
+      "carottes",
+      "courgette",
+      "blancs de poireaux",
+      "échalote",
+      "ciboulette",
+      "zeste de citron"
+    ],
+    "image": "images/noix-de-saint-jacques.webp"
   }
 ]
