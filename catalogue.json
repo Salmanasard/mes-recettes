@@ -1075,7 +1075,7 @@
     "image": "images/sauce-beurre-citron.webp"
   },
   {
-    "title": "Noix de Saint-Jacques poêlées, riz et petits légumes",
+    "title": "Noix de Saint-Jacques poêlées",
     "category": "Plats",
     "url": "recettes/noix-de-saint-jacques.html",
     "ingredients": [
@@ -1083,14 +1083,7 @@
       "beurre",
       "huile neutre",
       "fleur de sel",
-      "poivre",
-      "riz blanc",
-      "carottes",
-      "courgette",
-      "blancs de poireaux",
-      "échalote",
-      "ciboulette",
-      "zeste de citron"
+      "poivre"
     ],
     "image": "images/noix-de-saint-jacques.webp"
   }
