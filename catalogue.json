@@ -1058,5 +1058,20 @@
       "poudre d’amandes"
     ],
     "image": "images/gateau-kiwis-pavot.webp"
+  },
+  {
+    "title": "Sauce beurre-citron",
+    "category": "Sauces",
+    "url": "recettes/sauce-beurre-citron.html",
+    "ingredients": [
+      "beurre froid",
+      "échalote",
+      "vin blanc sec",
+      "jus de citron",
+      "crème liquide entière",
+      "sel",
+      "poivre"
+    ],
+    "image": "images/sauce-beurre-citron.webp"
   }
 ]

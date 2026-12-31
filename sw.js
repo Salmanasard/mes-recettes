@@ -1,4 +1,4 @@
-const CACHE = 'recettes-v1.9.0-r6';
+const CACHE = 'recettes-v1.9.1-r1';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
