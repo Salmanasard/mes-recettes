@@ -1,8 +1,8 @@
-const CACHE = 'recettes-v1.9.0-r4';
+const CACHE = 'recettes-v1.9.0-r6';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
-    './', './index.html', './style.css', './script.js', './script.js?rev=2', './script.js?rev=3', './script.js?rev=4', './script.js?rev=5', './script.js?rev=6', './script.js?rev=7',
+    './', './index.html', './style.css', './script.js', './script.js?rev=2', './script.js?rev=3', './script.js?rev=4', './script.js?rev=5', './script.js?rev=6', './script.js?rev=7', './script.js?rev=9',
     './gallery.css', './gallery.js', './catalogue.json', './manifest.json', './icon-192.png', './icon-512.png'
   ].map(url => new Request(url, { cache: 'reload' })))));
 });

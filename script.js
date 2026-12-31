@@ -1276,21 +1276,48 @@ const input=dialog.querySelector('input'),status=dialog.querySelector('p');butto
   button.id = 'wake-status';
   header.append(button);
 
+  // Présentation uniquement : dimensions fixes et couleurs suivant le thème.
+  const wakeStyle = document.createElement('style');
+  wakeStyle.textContent = `
+    #wake-status {
+      box-sizing: border-box;
+      width: 112px;
+      min-width: 112px;
+      max-width: 112px;
+      height: 40px;
+      flex: 0 0 112px;
+      padding: 3px 5px;
+      font-size: 12px;
+      line-height: 1.15;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    #wake-status[aria-pressed="true"] {
+      background-color: #efb4b4;
+      color: #522328;
+      border-color: #c77b7b;
+    }
+
+    html[data-theme="dark"] #wake-status[aria-pressed="true"] {
+      background-color: #a9686e;
+      color: #1b1012;
+      border-color: #c88d91;
+    }
+  `;
+  document.head.append(wakeStyle);
+
   let video = null;
   let playing = false;
   let message = null;
 
   function updateButton() {
-    button.textContent = playing ? 'Veille désactivée' : 'Veille active';
+    button.textContent = playing ? 'mise en veille\ninhibée' : 'mise en veille\nnormale';
     button.setAttribute('aria-pressed', String(playing));
     button.title = playing
       ? 'Toucher pour rétablir la mise en veille normale.'
       : 'Toucher pour empêcher la mise en veille.';
 
-    // État normal : style du thème. Veille désactivée : fond plus sombre.
-    button.style.backgroundColor = playing ? '#0b1512' : '';
-    button.style.color = playing ? '#ffffff' : '';
-    button.style.borderColor = playing ? '#53655d' : '';
   }
 
   function clearMessage() {
